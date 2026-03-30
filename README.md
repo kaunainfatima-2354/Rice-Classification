@@ -2,38 +2,36 @@
 
 ## Overview
 
-This project builds a simple neural network using PyTorch to classify rice samples based on their physical characteristics. It demonstrates a complete machine learning workflow including data preprocessing, training, validation, testing, and prediction.
+This project builds a simple neural network using PyTorch to classify rice samples based on their physical characteristics. It also includes a Gradio web interface for real-time predictions. The project demonstrates a complete machine learning workflow including preprocessing, training, saving the model, and deploying it for user input.
 
 ## Features
 
 * Data cleaning and normalization
-* Train/Validation/Test split
-* Custom PyTorch Dataset and DataLoader
 * Neural network for binary classification
-* Training and validation tracking
-* Accuracy and loss visualization
-* Manual prediction example
+* Model saving and loading (`model.pth`)
+* Interactive Gradio web interface
+* Real-time prediction from user inputs
+* Lightweight deployment-ready structure
 
 ## Dataset
 
 The model uses `riceClassification.csv`, which contains numerical features such as:
 
 * Area
+* Perimeter
 * MajorAxisLength
 * MinorAxisLength
 * Eccentricity
 * ConvexArea
-* EquivDiameter
 * Extent
-* Perimeter
-* Roundness
-* AspectRatio
 
 The final column is used as the target label.
 
 ## Model Architecture
 
-* Input layer → 10 hidden neurons
+* Input layer → 7 features
+* Hidden layer → 16 neurons
+* ReLU activation
 * Output layer → 1 neuron
 * Sigmoid activation (binary classification)
 * Loss: Binary Cross Entropy
@@ -41,36 +39,48 @@ The final column is used as the target label.
 
 ## Training
 
-The model is trained for 10 epochs with:
-
-* Batch size: 8
-* Learning rate: 0.001
-
-Training and validation accuracy/loss are plotted after training.
+The model is trained using normalized feature values.  
+After training, the model weights are saved as `model.pth` and loaded in `app.py` for inference.
 
 ## Results
 
-The model outputs classification accuracy on the test dataset and visualizes:
-
-* Training vs Validation Loss
-* Training vs Validation Accuracy
+The model outputs a probability score indicating the predicted class.  
+Predictions are served through a Gradio interface with 7 numerical input fields.
 
 ## How to Run
 
 1. Install dependencies:
 
 ```
-pip install torch pandas numpy matplotlib scikit-learn torchsummary
+
+pip install -r requirements.txt
+
 ```
 
-2. Place `riceClassification.csv` in the project folder.
+2. Make sure the following files are in the project folder:
 
-3. Run the notebook or script.
+```
+
+riceClassification.csv
+model.pth
+app.py
+
+```
+
+3. Run the app:
+
+```
+
+python app.py
+
+```
+
+4. Open the local URL shown in the terminal.
 
 ## Example Prediction
 
-The project also includes a manual prediction section where normalized feature values are passed to the trained model to classify a rice sample.
+Enter the 7 numerical rice features in the UI and the model returns a probability score representing the classification.
 
 ## Purpose
 
-This project is designed as a beginner-friendly example of building an end-to-end deep learning classification pipeline using PyTorch.
+This project is designed as a beginner-friendly example of building an end-to-end deep learning classification pipeline using PyTorch and deploying it with a simple web interface.
