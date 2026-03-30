@@ -50,4 +50,10 @@ iface = gr.Interface(
     title="Rice Classification"
 )
 
-iface.launch()
+import os
+
+if __name__ == "__main__":
+    iface.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 10000))
+    )
