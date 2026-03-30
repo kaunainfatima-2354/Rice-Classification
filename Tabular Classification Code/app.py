@@ -16,17 +16,17 @@ max_values = original_df.abs().max()
 class RiceModel(nn.Module):
     def __init__(self):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(7, 16),
-            nn.ReLU(),
-            nn.Linear(16, 8),
-            nn.ReLU(),
-            nn.Linear(8, 1),
-            nn.Sigmoid()
-        )
+        self.input_layer = nn.Linear(7, 16)   # 7 features, 16 hidden neurons
+        self.relu = nn.ReLU()
+        self.linear = nn.Linear(16, 1)
+        self.sigmoid = nn.Sigmoid()
 
     def forward(self, x):
-        return self.net(x)
+        x = self.input_layer(x)
+        x = self.relu(x)
+        x = self.linear(x)
+        x = self.sigmoid(x)
+        return x
 
 model = RiceModel()
 model.load_state_dict(torch.load("model.pth", map_location="cpu"))
