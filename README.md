@@ -71,7 +71,7 @@ app.py
 
 ```
 
-python app.py
+python tabular-classification/app.py
 
 ```
 
